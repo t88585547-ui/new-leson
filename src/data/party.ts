@@ -11,8 +11,10 @@
    ===================================================================== */
 
 export type Member = {
-  /** URL of the profile page: /members/<slug>. Lowercase, a-z, 0-9 and dashes. */
+  /** Profile URL segment. Use dashes between words. */
   slug: string;
+  /** Previous profile URL segment for redirects. */
+  legacySlug?: string;
   number: string;
   name: string;
   nameLang?: "th" | "en";
@@ -142,7 +144,8 @@ export const party = {
   /* ---------- Section 3: Members ---------- */
   members: [
     {
-      slug: "thanakorn-wongsawat",
+      slug: "เศรษฐกิจ-ศิริวงศ์",
+      legacySlug: "thanakorn-wongsawat",
       number: "01",
       name: "นาย เศรษฐกิจ ศิริวงศ์",
       nameLang: "th",
@@ -162,7 +165,8 @@ export const party = {
       socials: { instagram: "", facebook: "" },
     },
     {
-      slug: "pimchanok-srisuk",
+      slug: "ชัชวาลย์-เงินยวง",
+      legacySlug: "pimchanok-srisuk",
       number: "02",
       name: "นาย ชัชวาลย์ เงินยวง",
       nameLang: "th",
@@ -182,7 +186,8 @@ export const party = {
       socials: { instagram: "", facebook: "" },
     },
     {
-      slug: "napat-chaiyaporn",
+      slug: "รุจิภาส-ศรีสมุทร",
+      legacySlug: "napat-chaiyaporn",
       number: "03",
       name: "นาย รุจิภาส ศรีสมุทร",
       nameLang: "th",
@@ -202,7 +207,8 @@ export const party = {
       socials: { instagram: "", facebook: "" },
     },
     {
-      slug: "kanokwan-rattanakul",
+      slug: "สายธาร-ตากลม",
+      legacySlug: "kanokwan-rattanakul",
       number: "04",
       name: "นางสาว สายธาร ตากลม",
       nameLang: "th",
@@ -222,7 +228,8 @@ export const party = {
       socials: { instagram: "", facebook: "" },
     },
     {
-      slug: "siwakorn-thongdee",
+      slug: "จิรดา-คล้ายพันธ์ุ",
+      legacySlug: "siwakorn-thongdee",
       number: "05",
       name: "นางสาว จิรดา คล้ายพันธ์ุ",
       nameLang: "th",
@@ -242,7 +249,8 @@ export const party = {
       socials: { instagram: "", facebook: "" },
     },
     {
-      slug: "chanisa-boonmee",
+      slug: "พิไลวรรณ-นรการกิตติ",
+      legacySlug: "chanisa-boonmee",
       number: "06",
       name: "นางสาว พิไลวรรณ นรการกิตติ",
       nameLang: "th",

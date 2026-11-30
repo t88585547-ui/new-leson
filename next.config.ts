@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { party } from "./src/data/party";
 
 const nextConfig: NextConfig = {
   // Small, self-contained server bundle for Docker (.next/standalone)
@@ -14,6 +15,17 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [75, 85],
+  },
+  async redirects() {
+    return party.members.flatMap(({ legacySlug, slug }) =>
+      legacySlug
+        ? ["", "/opengraph-image"].map((suffix) => ({
+            source: `/members/${legacySlug}${suffix}`,
+            destination: `/members/${encodeURIComponent(slug)}${suffix}`,
+            permanent: true,
+          }))
+        : [],
+    );
   },
   async headers() {
     return [

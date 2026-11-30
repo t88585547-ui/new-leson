@@ -1,7 +1,15 @@
 import { party, type Member } from "@/data/party";
 
-/** Public site address, e.g. https://newlesson.example.com (set NEXT_PUBLIC_SITE_URL). */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/+$/, "");
+const vercelProductionDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const defaultSiteUrl = process.env.NODE_ENV === "development"
+  ? "http://localhost:3000"
+  : "https://new-lesson-eta.vercel.app";
+
+/** Shared origin for canonical URLs, metadata, robots.txt, sitemap and JSON-LD. */
+export const SITE_URL = new URL(
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+    (vercelProductionDomain ? `https://${vercelProductionDomain}` : defaultSiteUrl),
+).origin;
 
 /** true → tell search engines not to index (use on staging/test servers). */
 export const NOINDEX = process.env.NEXT_PUBLIC_NOINDEX === "true";
@@ -26,10 +34,11 @@ export const initials = (name: string) => name.trim()
 export const LAYOUTS = ["a", "b", "c", "d"] as const;
 export const memberLayout = (m: Member, i: number) => m.layout ?? LAYOUTS[i % LAYOUTS.length];
 export const memberAnchor = (i: number) => `member-${pad(i + 1)}`;
-export const memberPath = (m: Member) => `/members/${m.slug}`;
+export const memberPath = (m: Member) => `/members/${encodeURIComponent(m.slug)}`;
 
 export const findMember = (slug: string) => {
-  const index = party.members.findIndex((m) => m.slug === slug);
+  // Prerendering can pass the URL-encoded segment, while requests can pass decoded params.
+  const index = party.members.findIndex((m) => m.slug === slug || encodeURIComponent(m.slug) === slug);
   return index === -1 ? null : { member: party.members[index], index };
 };
 
