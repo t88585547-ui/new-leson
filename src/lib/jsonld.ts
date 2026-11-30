@@ -42,7 +42,7 @@ export function homeJsonLd() {
       url: absoluteUrl("/"),
       name: `${party.partyName} — ${party.partyNameThai}`,
       alternateName: [party.partyNameThai, `${party.partyName} ${party.schoolName}`],
-      inLanguage: ["en", "th"],
+      inLanguage: ["th", "en"],
       publisher: { "@id": ORG_ID },
     },
     {
@@ -95,8 +95,8 @@ export function memberJsonLd(m: Member) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: party.partyName, item: absoluteUrl("/") },
-          { "@type": "ListItem", position: 2, name: "Team", item: absoluteUrl("/#team") },
-          { "@type": "ListItem", position: 3, name: m.name, item: absoluteUrl(memberPath(m)) },
+          { "@type": "ListItem", position: 2, name: "ทีมผู้สมัคร", item: absoluteUrl("/#team") },
+          { "@type": "ListItem", position: 3, name: m.nameThai || m.name, item: absoluteUrl(memberPath(m)) },
         ],
       },
       { "@type": "Organization", "@id": ORG_ID, name: party.partyName, url: absoluteUrl("/") },

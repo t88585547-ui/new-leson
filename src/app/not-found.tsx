@@ -3,7 +3,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Sections";
 
 export const metadata: Metadata = {
-  title: "Page not found",
+  title: "ไม่พบหน้า",
   robots: { index: false, follow: true },
 };
 
@@ -15,9 +15,9 @@ export default function NotFound() {
         <span id="top" />
         <div className="container">
           <p className="not-found__code" aria-hidden="true">404</p>
-          <h1 className="not-found__title">This page is <em>not in our lesson plan.</em></h1>
-          <p className="not-found__text">The page you are looking for does not exist. · ไม่พบหน้าที่คุณค้นหา</p>
-          <a className="btn btn--primary" href="/">Back to NEW LESSON</a>
+          <h1 className="not-found__title">ไม่พบหน้าที่คุณค้นหา</h1>
+          <p className="not-found__text">ลองตรวจสอบลิงก์ หรือกลับไปที่หน้าแรก</p>
+          <a className="btn btn--primary" href="/">กลับหน้าแรก</a>
         </div>
       </main>
       <Footer />

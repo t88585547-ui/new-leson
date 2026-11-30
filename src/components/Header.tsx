@@ -6,9 +6,9 @@ import { useEffect, useRef, useState } from "react";
 import { party } from "@/data/party";
 
 const LINKS = [
-  { id: "about", num: "01", label: "About" },
-  { id: "team", num: "02", label: "Team" },
-  { id: "policies", num: "03", label: "Policies" },
+  { id: "about", num: "01", label: "รู้จักพรรค" },
+  { id: "team", num: "02", label: "ทีมผู้สมัคร" },
+  { id: "policies", num: "03", label: "นโยบาย" },
 ];
 
 /** Fixed header: glass background after scrolling, hides on scroll down, mobile sheet menu. */
@@ -18,6 +18,7 @@ export function Header({ onHome = true }: { onHome?: boolean }) {
   const [hidden, setHidden] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   const href = (id: string) => (onHome ? `#${id}` : `/#${id}`);
 
   // Scroll state (only re-renders when a boolean flips)
@@ -55,20 +56,44 @@ export function Header({ onHome = true }: { onHome?: boolean }) {
     return () => io.disconnect();
   }, [onHome]);
 
-  // Menu: lock page scroll, close with Escape or when resized to desktop
+  // The mobile menu covers the page, so its background must also be unfocusable.
   useEffect(() => {
-    document.body.classList.toggle("menu-open", open);
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") { setOpen(false); toggleRef.current?.focus(); }
-    };
+    const menu = menuRef.current;
+    const links = menu?.querySelector<HTMLUListElement>("#nav-menu");
+    if (!menu || !links) return;
     const mq = window.matchMedia("(min-width: 900px)");
-    const onMq = () => mq.matches && setOpen(false);
+    const syncMenu = () => {
+      links.inert = !mq.matches && !open;
+      if (mq.matches && open) setOpen(false);
+    };
+    syncMenu();
+    mq.addEventListener("change", syncMenu);
+    if (!open) return () => mq.removeEventListener("change", syncMenu);
+    const background = Array.from(document.querySelectorAll<HTMLElement>(
+      "body > :is(.skip-link, main, .member-hud, footer)",
+    )).filter((el) => !el.inert);
+    background.forEach((el) => { el.inert = true; });
+    document.body.classList.add("menu-open");
+    toggleRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+      if (e.key !== "Tab") return;
+      const controls = menu.querySelectorAll<HTMLElement>("a[href], button");
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (!menu.contains(document.activeElement) || document.activeElement === (e.shiftKey ? first : last)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
+    };
     document.addEventListener("keydown", onKey);
-    mq.addEventListener("change", onMq);
     return () => {
       document.removeEventListener("keydown", onKey);
-      mq.removeEventListener("change", onMq);
+      mq.removeEventListener("change", syncMenu);
+      background.forEach((el) => { el.inert = false; });
       document.body.classList.remove("menu-open");
     };
   }, [open]);
@@ -82,12 +107,23 @@ export function Header({ onHome = true }: { onHome?: boolean }) {
 
   return (
     <header className={cls} id="site-header" onFocus={() => setHidden(false)}>
-      <div className="site-header__inner">
-        <Link className="brand" href={onHome ? "#top" : "/"} aria-label={`${party.partyName} — home`}>
+      <div
+        className="site-header__inner"
+        ref={menuRef}
+        role={open ? "dialog" : undefined}
+        aria-modal={open || undefined}
+        aria-label={open ? "เมนูเว็บไซต์" : undefined}
+        onClick={(e) => {
+          if (!open || !(e.target as HTMLElement).closest("a")) return;
+          toggleRef.current?.focus();
+          setOpen(false);
+        }}
+      >
+        <Link className="brand" href={onHome ? "#top" : "/"} aria-label={`หน้าแรก ${party.partyName}`}>
           <Image className="brand__logo" src={party.logo} alt="" width={40} height={40} />
-          <span className="brand__name">{party.partyName}</span>
+          <span className="brand__name" lang="en">{party.partyName}</span>
         </Link>
-        <nav className={`nav${open ? " is-open" : ""}`} aria-label="Main navigation">
+        <nav className={`nav${open ? " is-open" : ""}`} aria-label="เมนูหลัก">
           <button
             ref={toggleRef}
             className="nav__toggle"
@@ -96,10 +132,10 @@ export function Header({ onHome = true }: { onHome?: boolean }) {
             aria-controls="nav-menu"
             onClick={() => setOpen((v) => !v)}
           >
-            <span className="nav__toggle-label">{open ? "Close" : "Menu"}</span>
+            <span className="nav__toggle-label">{open ? "ปิดเมนู" : "เมนู"}</span>
             <span className="nav__toggle-icon" aria-hidden="true"><span /><span /></span>
           </button>
-          <ul className="nav__menu" id="nav-menu" onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}>
+          <ul className="nav__menu" id="nav-menu">
             {LINKS.map((l) => (
               <li key={l.id}>
                 <a className={`nav__link${active === l.id ? " is-active" : ""}`} href={href(l.id)}>
@@ -109,7 +145,7 @@ export function Header({ onHome = true }: { onHome?: boolean }) {
             ))}
             <li>
               <a className={`nav__link nav__link--cta${active === "vote" ? " is-active" : ""}`} href={href("vote")} data-magnetic="0.25">
-                Vote <span>{party.partyName}</span>
+                วันเลือกตั้ง
               </a>
             </li>
           </ul>

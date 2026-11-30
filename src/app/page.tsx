@@ -39,7 +39,11 @@ export default function HomePage() {
         <Closing />
       </main>
       <MemberHud
-        items={party.members.map((m, i) => ({ anchor: memberAnchor(i), name: m.name, label: m.nickname || m.name }))}
+        items={party.members.map((m, i) => ({
+          anchor: memberAnchor(i),
+          name: m.nameThai || m.name,
+          label: m.nickname || m.nameThai || m.name,
+        }))}
       />
       <Footer />
       <MotionEngine />

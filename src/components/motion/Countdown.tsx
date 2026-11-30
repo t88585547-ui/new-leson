@@ -3,33 +3,41 @@
 import { useEffect, useState } from "react";
 
 const UNITS = [
-  { key: "d", label: "Days", th: "วัน" },
-  { key: "h", label: "Hours", th: "ชั่วโมง" },
-  { key: "m", label: "Minutes", th: "นาที" },
-  { key: "s", label: "Seconds", th: "วินาที" },
+  { key: "d", label: "วัน" },
+  { key: "h", label: "ชั่วโมง" },
+  { key: "m", label: "นาที" },
+  { key: "s", label: "วินาที" },
 ] as const;
 
-type Left = Record<(typeof UNITS)[number]["key"], number> | null;
+type CountdownState = Record<(typeof UNITS)[number]["key"], number> | "today" | "ended";
 
-function timeLeft(target: number): Left {
-  const ms = target - Date.now();
-  if (ms <= 0) return null;
+function timeLeft(target: number, endOfDay: number): CountdownState {
+  const now = Date.now();
+  if (now >= endOfDay) return "ended";
+  const ms = target - now;
+  if (ms <= 0) return "today";
   const s = Math.floor(ms / 1000);
   return { d: Math.floor(s / 86400), h: Math.floor((s % 86400) / 3600), m: Math.floor((s % 3600) / 60), s: s % 60 };
 }
 
 /** Live countdown to election day (Thailand time). Digits flip when they change. */
-export function Countdown({ dateISO, label, doneText }: { dateISO: string; label: string; doneText: string }) {
+export function Countdown({ dateISO, label, doneText, endedText }: {
+  dateISO: string; label: string; doneText: string; endedText: string;
+}) {
   const target = new Date(`${dateISO}T08:00:00+07:00`).getTime();
-  const [left, setLeft] = useState<Left | undefined>(undefined); // undefined = not mounted yet (SSR)
+  const endOfDay = new Date(`${dateISO}T00:00:00+07:00`).getTime() + 24 * 60 * 60 * 1000;
+  const [left, setLeft] = useState<CountdownState>(); // undefined = not mounted yet (SSR)
 
   useEffect(() => {
-    setLeft(timeLeft(target));
-    const id = window.setInterval(() => setLeft(timeLeft(target)), 1000);
+    const tick = () => setLeft(timeLeft(target, endOfDay));
+    tick();
+    const id = window.setInterval(tick, 1000);
     return () => clearInterval(id);
-  }, [target]);
+  }, [target, endOfDay]);
 
-  if (left === null) return <p className="countdown countdown--done">{doneText}</p>;
+  if (left === "today" || left === "ended") {
+    return <p className="countdown countdown--done">{left === "today" ? doneText : endedText}</p>;
+  }
 
   return (
     <div className="countdown" role="timer" aria-label={label}>
@@ -44,7 +52,7 @@ export function Countdown({ dateISO, label, doneText }: { dateISO: string; label
                   <span className="countdown__digit" key={`${i}-${c}`}>{c}</span>
                 ))}
               </span>
-              <span className="countdown__unit">{u.label} <span lang="th">· {u.th}</span></span>
+              <span className="countdown__unit">{u.label}</span>
             </div>
           );
         })}

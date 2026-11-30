@@ -86,7 +86,7 @@ const bootScript = `(function(){var r=document.documentElement;r.classList.add('
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
-      lang="en"
+      lang="th"
       className={`${display.variable} ${serif.variable} ${thai.variable}`}
       style={themeVars}
       data-scroll-behavior="smooth"
@@ -96,7 +96,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
       <body>
-        <a className="skip-link" href="#main">Skip to content</a>
+        <a className="skip-link" href="#main">ข้ามไปที่เนื้อหา</a>
         <div className="scroll-progress" aria-hidden="true"><span /></div>
         <SmoothScroll />
         <Loader />

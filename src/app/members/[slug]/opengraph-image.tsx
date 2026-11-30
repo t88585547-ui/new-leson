@@ -1,5 +1,7 @@
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { party } from "@/data/party";
+import sharp from "sharp";
+import { party, type Member } from "@/data/party";
 import { OG_SIZE, publicDataUri } from "@/lib/og";
 import { findMember } from "@/lib/site";
 
@@ -11,11 +13,35 @@ export function generateStaticParams() {
   return party.members.map((m) => ({ slug: m.slug }));
 }
 
-/* Per-candidate share preview: photo + name + position */
+function escapeMarkup(text: string) {
+  return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+}
+
+async function renderMemberName(member: Member) {
+  const words = member.name.trim().split(/\s+/);
+  const familyName = words.pop();
+  const name = escapeMarkup([words.join(" "), familyName].filter(Boolean).join("\n"));
+  const nickname = member.nickname
+    ? `\n<span size="38pt" weight="normal" alpha="80%">“${escapeMarkup(member.nickname)}”</span>`
+    : "";
+  // Pango positions Thai vowels and tone marks together with their base glyph.
+  const { data, info } = await sharp({
+    text: {
+      text: `<span foreground="${party.theme.text}">${name}${nickname}</span>`,
+      font: `Noto Sans Thai Bold ${member.nameLang === "th" ? 68 : 82}`,
+      fontfile: join(process.cwd(), "src/fonts/noto-sans-thai-share.ttf"),
+      width: 620,
+      spacing: 6,
+      rgba: true,
+    },
+  }).png().toBuffer({ resolveWithObject: true });
+  return { src: `data:image/png;base64,${data.toString("base64")}`, width: info.width, height: info.height };
+}
+
 export default async function MemberOgImage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const m = findMember(slug)?.member ?? party.members[0];
-  const photo = await publicDataUri(m.image);
+  const [photo, heading] = await Promise.all([publicDataUri(m.image), renderMemberName(m)]);
   const navy = party.theme.text;
   return new ImageResponse(
     (
@@ -25,17 +51,14 @@ export default async function MemberOgImage({ params }: { params: Promise<{ slug
         </div>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 64px", width: 760 }}>
           <div style={{ display: "flex", alignItems: "center" }}>
-            <div style={{ display: "flex", padding: "8px 20px", borderRadius: 999, background: navy, color: "#fff", fontSize: 24, fontWeight: 700, letterSpacing: 3 }}>
+            <div style={{ display: "flex", flexShrink: 0, whiteSpace: "nowrap", padding: "8px 20px", borderRadius: 999, background: navy, color: "#fff", fontSize: 24, fontWeight: 700, letterSpacing: 3 }}>
               LESSON {m.number}
             </div>
             <div style={{ display: "flex", marginLeft: 18, fontSize: 24, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", opacity: 0.75 }}>
               {m.position}
             </div>
           </div>
-          <div style={{ display: "flex", flexDirection: "column", fontSize: 92, fontWeight: 800, letterSpacing: -4, lineHeight: 1, marginTop: 26 }}>
-            {m.name.split(/\s+/).map((w, i) => <span key={i}>{w}</span>)}
-          </div>
-          {m.nickname && <div style={{ display: "flex", fontSize: 40, marginTop: 18, opacity: 0.8 }}>“{m.nickname}”</div>}
+          <img {...heading} alt={[m.name, m.nickname].filter(Boolean).join(" · ")} style={{ marginTop: 26 }} />
           <div style={{ display: "flex", marginTop: 34, fontSize: 28, fontWeight: 700 }}>
             {party.partyName} · {party.schoolName} · Vote No. {party.ballotNumber}
           </div>

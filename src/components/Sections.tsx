@@ -18,9 +18,9 @@ export function TeamHead() {
           <span className="spark spark--3" data-parallax="-0.35">✦</span>
           <span className="deco-ring deco-ring--3" data-parallax="0.15" />
         </div>
-        <p className="kicker" data-reveal><span className="kicker__line" aria-hidden="true" />{party.teamSection.kicker}</p>
+        <p className="kicker" lang="en" data-reveal><span className="kicker__line" aria-hidden="true" />{party.teamSection.kicker}</p>
         <div className="team__head-grid">
-          <SplitHeading className="team__title" id="team-title" text={party.teamSection.title} />
+          <SplitHeading className="team__title" id="team-title" lang="en" text={party.teamSection.title} />
           <p className="team__lead" data-reveal style={d(".2s")}>{party.teamSection.lead}</p>
         </div>
       </header>
@@ -39,9 +39,9 @@ export function Policies() {
         <span className="deco-blob deco-blob--2" data-parallax="0.2" />
       </div>
       <div className="container">
-        <p className="kicker" data-reveal><span className="kicker__line" aria-hidden="true" />{party.policySection.kicker}</p>
+        <p className="kicker" lang="en" data-reveal><span className="kicker__line" aria-hidden="true" />{party.policySection.kicker}</p>
         <div className="policies__head">
-          <SplitHeading className="policies__title" id="policies-title" text={party.policySection.title} />
+          <SplitHeading className="policies__title" id="policies-title" lang="en" text={party.policySection.title} />
           <p className="policies__lead" data-reveal style={d(".2s")}>{party.policySection.lead}</p>
         </div>
         <PolicyGrid policies={party.policies} />
@@ -53,14 +53,14 @@ export function Policies() {
 export function Socials() {
   if (!party.socials.length) return null;
   return (
-    <ul className="socials" aria-label="Social media" data-reveal style={d(".65s")}>
+    <ul className="socials" aria-label="ช่องทางโซเชียล" data-reveal style={d(".65s")}>
       {party.socials.map((s) => {
         const external = /^https?:\/\//.test(s.url);
         return (
           <li key={s.platform + s.label}>
             <a href={s.url || "#"} {...(external ? { target: "_blank", rel: "noopener noreferrer me" } : {})}>
               <span className="ico" aria-hidden="true"><Icon name={s.platform} /></span>
-              <span>{s.label}</span>
+              <span lang="en">{s.label}</span>
             </a>
           </li>
         );
@@ -84,24 +84,29 @@ export function Closing({ ctaBase = "" }: { ctaBase?: string }) {
         <span className="closing__ballot">{party.ballotNumber}</span>
       </div>
       <div className="container closing__inner">
-        <p className="kicker kicker--center" data-reveal><span className="kicker__line" aria-hidden="true" />{party.closing.kicker}</p>
-        <SplitHeading className="closing__title" id="closing-title" text={party.closing.headline} />
+        <p className="kicker kicker--center" lang="en" data-reveal><span className="kicker__line" aria-hidden="true" />{party.closing.kicker}</p>
+        <SplitHeading className="closing__title" id="closing-title" lang="en" text={party.closing.headline} />
         <p className="closing__text" data-reveal style={d(".3s")}>{party.closing.text}</p>
         <div className="closing__cta" data-reveal style={d(".45s")}>
           {party.electionDateISO && (
-            <Countdown dateISO={party.electionDateISO} label={party.closing.countdownLabel} doneText={party.closing.countdownDone} />
+            <Countdown
+              dateISO={party.electionDateISO}
+              label={party.closing.countdownLabel}
+              doneText={party.closing.countdownDone}
+              endedText={party.closing.countdownEnded}
+            />
           )}
-          <a className="btn btn--primary btn--xl" href={cta} data-magnetic="0.3" data-confetti data-cursor="Vote!">
+          <a className="btn btn--primary btn--xl" href={cta} data-magnetic="0.3" data-confetti data-cursor="ดูนโยบาย">
             <span>{party.closing.ctaLabel}</span>
-            <span className="btn__badge">No. {party.ballotNumber}</span>
+            <span className="btn__badge" aria-hidden="true">เบอร์ {party.ballotNumber}</span>
           </a>
           <p className="closing__date">{party.electionDate}</p>
         </div>
         <div className="closing__brand" data-reveal style={d(".55s")}>
           <Image src={party.logo} alt="" width={64} height={64} />
           <div>
-            <p className="closing__party">{party.partyName} <span lang="th">· {party.partyNameThai}</span></p>
-            <p className="closing__school">{party.schoolName} · <span lang="th">{party.schoolNameThai}</span></p>
+            <p className="closing__party" lang="en">{party.partyName} <span lang="th">· {party.partyNameThai}</span></p>
+            <p className="closing__school"><span lang="en">{party.schoolName}</span> · <span lang="th">{party.schoolNameThai}</span></p>
           </div>
         </div>
         <Socials />
@@ -114,9 +119,9 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <div className="container site-footer__inner">
-        <p>© {new Date().getFullYear()} {party.partyName} · {party.schoolName} · <span lang="th">{party.schoolNameThai}</span></p>
+        <p>© {new Date().getFullYear()} <span lang="en">{party.partyName} · {party.schoolName}</span> · <span lang="th">{party.schoolNameThai}</span></p>
         <p className="site-footer__note">{party.footerNote}</p>
-        <a className="site-footer__top" href="#top">Back to top <Icon name="arrowUp" /></a>
+        <a className="site-footer__top" href="#top">กลับขึ้นด้านบน <Icon name="arrowUp" /></a>
       </div>
     </footer>
   );

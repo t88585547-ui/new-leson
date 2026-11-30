@@ -1,4 +1,4 @@
-import type { CSSProperties, ElementType, ReactNode } from "react";
+import { Fragment, type CSSProperties, type ElementType, type ReactNode } from "react";
 import { plain } from "@/lib/site";
 
 /** Splits "Hello *world*" into [{text:"Hello ", em:false}, {text:"world", em:true}]. */
@@ -26,12 +26,14 @@ export function SplitHeading({
   text,
   className,
   id,
+  lang,
   delay,
 }: {
   as?: ElementType;
   text: string;
   className?: string;
   id?: string;
+  lang?: string;
   delay?: string;
 }) {
   let i = 0;
@@ -52,6 +54,7 @@ export function SplitHeading({
     <Tag
       className={className}
       id={id}
+      lang={lang}
       data-reveal="words"
       aria-label={plain(text)}
       style={delay ? ({ "--d": delay } as CSSProperties) : undefined}
@@ -62,16 +65,15 @@ export function SplitHeading({
 }
 
 /** Paragraph whose words light up while scrolling (see MotionEngine). */
-export function ScrubText({ text, className }: { text: string; className?: string }) {
-  const list = text.trim().split(/\s+/);
+export function ScrubText({ text, className, locale }: { text: string; className?: string; locale?: string }) {
+  const words = new Intl.Segmenter(locale, { granularity: "word" }).segment(text);
   return (
     <p className={className} data-scrub>
-      {list.map((w, i) => (
-        <span key={i}>
-          <span className="scrub-word">{w}</span>
-          {i < list.length - 1 ? " " : ""}
-        </span>
-      ))}
+      {Array.from(words, ({ segment, index }) =>
+        /^\s+$/.test(segment)
+          ? <Fragment key={index}>{segment}</Fragment>
+          : <span className="scrub-word" key={index}>{segment}</span>,
+      )}
     </p>
   );
 }

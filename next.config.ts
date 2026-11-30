@@ -3,6 +3,12 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // Small, self-contained server bundle for Docker (.next/standalone)
   output: "standalone",
+  outputFileTracingIncludes: {
+    "/members/*/opengraph-image*": [
+      "./src/fonts/noto-sans-thai-share.ttf",
+      "./src/fonts/NotoSansThai-OFL.txt",
+    ],
+  },
   poweredByHeader: false,
   reactStrictMode: true,
   images: {

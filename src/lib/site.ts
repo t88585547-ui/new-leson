@@ -15,8 +15,13 @@ export const pad = (n: number) => String(n).padStart(2, "0");
 /** Removes the *accent* markers used in headings. */
 export const plain = (value: string) => value.replace(/\*/g, "");
 
-export const initials = (name: string) =>
-  name.trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+export const initials = (name: string) => name.trim()
+  .replace(/^(?:นาย|นางสาว)\s+/, "")
+  .split(/\s+/)
+  .slice(0, 2)
+  .map((word) => word.replace(/^[เแโใไ]/, "")[0])
+  .join("")
+  .toUpperCase();
 
 export const LAYOUTS = ["a", "b", "c", "d"] as const;
 export const memberLayout = (m: Member, i: number) => m.layout ?? LAYOUTS[i % LAYOUTS.length];

@@ -8,9 +8,9 @@ const d = (v: string) => ({ "--d": v }) as CSSProperties;
 
 export function Intro() {
   const pillars = [
-    { num: "01", title: "Philosophy", text: party.intro.philosophy },
-    { num: "02", title: "Vision", text: party.intro.vision },
-    { num: "03", title: "Mission", text: party.intro.mission },
+    { num: "01", title: "แนวคิด", text: party.intro.philosophy },
+    { num: "02", title: "วิสัยทัศน์", text: party.intro.vision },
+    { num: "03", title: "สิ่งที่เราจะทำ", text: party.intro.mission },
   ];
   const phrases = party.intro.sloganMarquee.split("✦").map((s) => s.trim()).filter(Boolean);
   const group = (hidden: boolean) => (
@@ -40,28 +40,27 @@ export function Intro() {
       </div>
 
       <div className="container">
-        <p className="kicker" data-reveal><span className="kicker__line" aria-hidden="true" />{party.intro.kicker}</p>
-        <SplitHeading className="intro__title" id="intro-title" text={party.intro.title} />
+        <p className="kicker" lang="en" data-reveal><span className="kicker__line" aria-hidden="true" />{party.intro.kicker}</p>
+        <SplitHeading className="intro__title" id="intro-title" lang="en" text={party.intro.title} />
 
         <div className="intro__grid">
           <div>
-            <ScrubText className="intro__statement" text={party.intro.statement} />
-            <p className="intro__thai" lang="th" data-reveal>{party.intro.statementThai}</p>
+            <ScrubText className="intro__statement" text={party.intro.statement} locale="th" />
           </div>
 
-          <aside className="party-card" data-reveal="right" data-tilt="8" aria-label="Party card">
+          <aside className="party-card" data-reveal="right" data-tilt="8" aria-label="ข้อมูลพรรค">
             <div className="party-card__top">
-              <Image className="party-card__logo" src={party.logo} alt={`${party.partyName} party logo`} width={88} height={88} />
+              <Image className="party-card__logo" src={party.logo} alt="" width={88} height={88} />
               <div>
-                <p className="party-card__name">{party.partyName}</p>
+                <p className="party-card__name" lang="en">{party.partyName}</p>
                 <p className="party-card__thai" lang="th">{party.partyNameThai}</p>
               </div>
             </div>
-            <p className="party-card__slogan">{party.slogan}</p>
+            <p className="party-card__slogan" lang="en">{party.slogan}</p>
             <dl className="party-stats">
-              <div><dt>Candidates</dt><dd data-count>{party.members.length}</dd></div>
-              <div><dt>Policies</dt><dd data-count>{party.policies.length}</dd></div>
-              <div><dt>Ballot No.</dt><dd>{party.ballotNumber}</dd></div>
+              <div><dt>ผู้สมัคร</dt><dd data-count>{party.members.length}</dd></div>
+              <div><dt>นโยบาย</dt><dd data-count>{party.policies.length}</dd></div>
+              <div><dt>เบอร์พรรค</dt><dd>{party.ballotNumber}</dd></div>
             </dl>
           </aside>
         </div>
@@ -77,7 +76,7 @@ export function Intro() {
         </div>
       </div>
 
-      <div className="marquee" role="img" aria-label={phrases.join(". ")}>
+      <div className="marquee" role="img" lang="en" aria-label={phrases.join(". ")}>
         <div className="marquee__track">
           {group(false)}
           {group(true)}

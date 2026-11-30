@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import type { Policy } from "@/data/party";
+import { prefersReducedMotion, ScrollTrigger } from "@/lib/motion";
 import { pad } from "@/lib/site";
 import { Icon } from "./Icon";
 
@@ -16,7 +17,7 @@ export function PolicyGrid({ policies }: { policies: Policy[] }) {
   // Replay the entrance animation for the cards that remain after filtering
   useEffect(() => {
     if (firstRun.current) { firstRun.current = false; return; }
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (prefersReducedMotion()) return;
     const cards = Array.from(gridRef.current?.querySelectorAll<HTMLElement>(".policy-card:not([hidden])") ?? []);
     gridRef.current?.querySelectorAll<HTMLElement>(".policy-card").forEach((card) => {
       card.style.removeProperty("opacity");
@@ -29,6 +30,9 @@ export function PolicyGrid({ policies }: { policies: Policy[] }) {
       card.style.setProperty("--k", String(k));
       card.classList.add("is-entering");
     });
+    // Hiding cards changes the scroll positions of the sections below the grid.
+    const frame = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => cancelAnimationFrame(frame);
   }, [filter]);
 
   const glow = (e: PointerEvent<HTMLDivElement>) => {
@@ -46,7 +50,7 @@ export function PolicyGrid({ policies }: { policies: Policy[] }) {
   return (
     <>
       {categories.length > 1 && (
-        <div className="filters" role="group" aria-label="Filter policies by category" data-reveal>
+        <div className="filters" role="group" aria-label="กรองนโยบายตามหมวด" data-reveal>
           {["*", ...categories].map((c) => (
             <button
               key={c}
@@ -55,7 +59,7 @@ export function PolicyGrid({ policies }: { policies: Policy[] }) {
               aria-pressed={filter === c}
               onClick={() => setFilter(c)}
             >
-              {c === "*" ? "All" : c}
+              {c === "*" ? "ทั้งหมด" : c}
               <span className="filter__count">{c === "*" ? policies.length : count(c)}</span>
             </button>
           ))}

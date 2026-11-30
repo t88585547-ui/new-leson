@@ -36,7 +36,7 @@ export function MemberHud({ items }: { items: Item[] }) {
   return (
     <aside
       className={`member-hud${visible ? " is-visible" : ""}${items.length > 8 ? " is-many" : ""}`}
-      aria-label="Member navigation"
+      aria-label="ไปยังผู้สมัครแต่ละคน"
     >
       <span className="member-hud__count" aria-live="polite">
         <b>{pad(current + 1)}</b>
@@ -48,7 +48,7 @@ export function MemberHud({ items }: { items: Item[] }) {
             key={it.anchor}
             className="member-hud__dot"
             type="button"
-            aria-label={`Go to ${it.name}`}
+            aria-label={`ไปยัง ${it.label}${it.label === it.name ? "" : ` (${it.name})`}`}
             aria-current={i === current ? "true" : "false"}
             onClick={() => go(it.anchor)}
           >

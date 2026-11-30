@@ -19,7 +19,7 @@ export { Plane };
 
 export function Hero() {
   const [cloudA, cloudB = cloudA] = party.cloudImages;
-  const cue = party.hero.scrollLabel.toUpperCase();
+  const cue = party.hero.scrollLabel;
 
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
@@ -56,22 +56,22 @@ export function Hero() {
             </svg>
             <span className="hero__loader-pct">0</span>
           </span>
-          <span className="hero__loader-label">{party.intro.kicker}</span>
+          <span className="hero__loader-label" lang="en">{party.intro.kicker}</span>
         </div>
       </div>
 
       <div className="hero__content">
         <p className="hero__eyebrow" data-reveal style={d(".1s")}>
           <span className="chip chip--glass">
-            <span lang="th">{party.schoolNameThai}</span>
+            <span>{party.schoolNameThai}</span>
             <span className="chip__dot" aria-hidden="true" />
-            <span>{party.schoolName}</span>
+            <span lang="en">{party.schoolName}</span>
           </span>
-          <span className="hero__election">{party.hero.eyebrow}</span>
+          <span className="hero__election">{party.hero.eyebrowThai}</span>
         </p>
-        <SplitHeading as="h1" className="hero__title" id="hero-title" text={party.hero.headline} />
+        <SplitHeading as="h1" className="hero__title" id="hero-title" lang="en" text={party.hero.headline} />
         <p className="hero__subtitle" data-reveal style={d(".55s")}>
-          {party.hero.subtitle} <span lang="th" className="hero__subtitle-th">{party.sloganThai}</span>
+          <span lang="en">{party.hero.subtitle}</span> <span className="hero__subtitle-th">{party.sloganThai}</span>
         </p>
       </div>
 
@@ -86,8 +86,8 @@ export function Hero() {
         <span className="scroll-cue__label">{party.hero.scrollLabel}</span>
       </a>
 
-      <div className="ballot-badge" role="img" aria-label={`Ballot number ${party.ballotNumber}`}>
-        <span className="ballot-badge__label" aria-hidden="true">Vote No.</span>
+      <div className="ballot-badge" role="img" aria-label={`พรรคเบอร์ ${party.ballotNumber}`}>
+        <span className="ballot-badge__label" aria-hidden="true">เบอร์</span>
         <span className="ballot-badge__num" aria-hidden="true">{party.ballotNumber}</span>
       </div>
     </section>

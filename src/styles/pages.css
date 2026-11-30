@@ -5,12 +5,10 @@
 
 /* Thai lines (also important keywords for Google Thailand) */
 .hero__subtitle-th { display: block; margin-top: .2rem; font-size: .82em; font-weight: 400; }
-.intro__thai {
-  margin-top: 1.5rem; max-width: 52ch;
-  padding-left: 1rem; border-left: 3px solid var(--c-primary);
-  font-size: 1.05rem; line-height: 1.75; color: var(--c-text-soft);
-}
 .closing__party span { font-weight: 600; font-size: .85em; color: var(--c-text-soft); }
+.member__name[lang="th"] { font-size: clamp(2rem, 4.2vw, 4rem); line-height: 1.2; letter-spacing: -.02em; }
+.member__name-part { display: inline-block; max-width: 100%; }
+.member__classroom { font-size: 1rem; color: var(--c-text-soft); }
 
 /* "Full profile →" link inside each member section */
 .member__more {
@@ -53,7 +51,7 @@
   background: var(--c-text); color: #fff; font-size: .8rem; font-weight: 700;
 }
 .other-card__name { font-size: 1.15rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
-.other-card__thai { font-size: .9rem; color: var(--c-text-soft); }
+.other-card__detail { font-size: .9rem; color: var(--c-text-soft); }
 .other-card__pos { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--c-ink); }
 .others__back { margin-top: 3rem; }
 .others__back svg { width: 18px; height: 18px; }

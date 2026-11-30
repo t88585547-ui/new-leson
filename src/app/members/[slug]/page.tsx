@@ -29,7 +29,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const m = found.member;
   const title = `${m.name}${m.nickname ? ` (${m.nickname})` : ""} — ${m.positionThai || m.position}`;
   const thai = [m.nameThai, m.positionThai].filter(Boolean).join(" · ");
-  const description = `${thai ? `${thai} — ` : ""}พรรค ${party.partyName} ${party.schoolNameThai}. ${m.description}`.slice(0, 300);
+  const description = [
+    thai,
+    `พรรค ${party.partyName} ${party.schoolNameThai}`,
+    m.classroom && `ชั้น ${m.classroom}`,
+    m.description,
+  ].filter(Boolean).join(" · ").slice(0, 300);
   const [firstName, ...rest] = m.name.split(/\s+/);
   return {
     title,
@@ -42,8 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: memberPath(m),
       title,
       description,
-      firstName,
-      lastName: rest.join(" "),
+      ...(m.nameLang !== "th" && { firstName, lastName: rest.join(" ") }),
     },
     twitter: { card: "summary_large_image", title, description },
   };
@@ -61,11 +65,11 @@ export default async function MemberPage({ params }: Props) {
       <Header onHome={false} />
       <main id="main">
         <span id="top" />
-        <nav className="crumbs" aria-label="Breadcrumb">
+        <nav className="crumbs" aria-label="เส้นทางของหน้า">
           <ol className="container">
-            <li><Link href="/">{party.partyName}</Link></li>
-            <li><a href="/#team">Team</a></li>
-            <li aria-current="page">{member.name}</li>
+            <li><Link href="/" lang="en">{party.partyName}</Link></li>
+            <li><a href="/#team">ทีมผู้สมัคร</a></li>
+            <li aria-current="page" lang={member.nameThai ? "th" : member.nameLang ?? "en"}>{member.nameThai || member.name}</li>
           </ol>
         </nav>
 
@@ -73,8 +77,8 @@ export default async function MemberPage({ params }: Props) {
 
         <section className="others" aria-labelledby="others-title">
           <div className="container">
-            <p className="kicker"><span className="kicker__line" aria-hidden="true" />{party.teamSection.kicker}</p>
-            <h2 className="others__title" id="others-title">More from the <em>{party.partyName}</em> team</h2>
+            <p className="kicker" lang="en"><span className="kicker__line" aria-hidden="true" />{party.teamSection.kicker}</p>
+            <h2 className="others__title" id="others-title">รู้จักผู้สมัครคนอื่น ๆ ในทีม <em lang="en">{party.partyName}</em></h2>
             <ul className="others__grid">
               {others.map((m) => (
                 <li key={m.slug}>
@@ -85,15 +89,16 @@ export default async function MemberPage({ params }: Props) {
                       )}
                       <span className="other-card__num">{m.number}</span>
                     </span>
-                    <span className="other-card__name">{m.name}</span>
-                    {m.nameThai && <span className="other-card__thai" lang="th">{m.nameThai}</span>}
-                    <span className="other-card__pos">{m.position}</span>
+                    <span className="other-card__name" lang={m.nameLang ?? "en"}>{m.name}</span>
+                    {m.nameThai && <span className="other-card__detail" lang="th">{m.nameThai}</span>}
+                    <span className="other-card__pos" lang={m.positionThai ? undefined : "en"}>{m.positionThai || m.position}</span>
+                    {m.classroom && <span className="other-card__detail">ชั้น {m.classroom}</span>}
                   </Link>
                 </li>
               ))}
             </ul>
             <a className="btn btn--primary others__back" href="/#team">
-              <Icon name="arrowLeft" /> All candidates
+              <Icon name="arrowLeft" /> ดูผู้สมัครทั้งหมด
             </a>
           </div>
         </section>
