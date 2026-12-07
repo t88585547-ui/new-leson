@@ -12,6 +12,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
       images: [...img(party.logo), ...img(party.heroImage), ...party.members.flatMap((m) => img(m.image))],
     },
+    {
+      url: absoluteUrl("/members"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+      images: party.members.flatMap((m) => img(m.image)),
+    },
     ...party.members.map((m) => ({
       url: absoluteUrl(memberPath(m)),
       changeFrequency: "monthly" as const,

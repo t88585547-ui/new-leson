@@ -1,15 +1,15 @@
-import { party } from "@/data/party";
-import { memberAnchor } from "@/lib/site";
+import { homeMembers, memberAnchor } from "@/lib/site";
 import { Icon } from "./Icon";
 import { ReelPhoto } from "./ReelPhoto";
 
 /**
- * Horizontal "film strip" of all candidates. With motion it is pinned and
- * scrolls sideways as you scroll down (see Cinematics); otherwise it is a
+ * Horizontal "film strip" of the featured home candidates. With motion it is pinned
+ * and scrolls sideways as you scroll down (see Cinematics); otherwise it is a
  * normal swipeable row. Each card jumps to the full member section.
  */
 export function TeamReel() {
-  const total = party.members.length;
+  const members = homeMembers();
+  const total = members.length;
   return (
     <div className="reel">
       <div className="reel__bar container" aria-hidden="true">
@@ -18,7 +18,7 @@ export function TeamReel() {
         <span className="reel__hint">เลื่อนดู <Icon name="arrow" /></span>
       </div>
       <ol className="reel__track">
-        {party.members.map((m, i) => (
+        {members.map((m, i) => (
           <li className="reel__item" key={m.slug}>
             <a className="reel-card" href={`#${memberAnchor(i)}`} data-cursor="รู้จัก">
               <span className="reel-card__media">

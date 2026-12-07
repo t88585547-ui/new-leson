@@ -32,6 +32,10 @@ export const initials = (name: string) => name.trim()
   .toUpperCase();
 
 export const LAYOUTS = ["a", "b", "c", "d"] as const;
+export const HOME_MEMBER_LIMIT = 6;
+export function homeMembers(): Member[] {
+  return party.members.slice(0, HOME_MEMBER_LIMIT);
+}
 export const memberLayout = (m: Member, i: number) => m.layout ?? LAYOUTS[i % LAYOUTS.length];
 export const memberAnchor = (i: number) => `member-${pad(i + 1)}`;
 export const memberPath = (m: Member) => `/members/${encodeURIComponent(m.slug)}`;

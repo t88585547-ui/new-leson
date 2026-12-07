@@ -79,6 +79,47 @@ export function homeJsonLd() {
   return { "@context": "https://schema.org", "@graph": graph };
 }
 
+export function membersJsonLd() {
+  const url = absoluteUrl("/members");
+  const listId = `${url}#list`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": url,
+        url,
+        name: `ทีมผู้สมัครทั้งหมด — ${party.partyName}`,
+        description: `ทีมผู้สมัครสภานักเรียนพรรค ${party.partyName} (${party.partyNameThai}) ${party.schoolNameThai} ทั้งหมด ${party.members.length} คน`,
+        isPartOf: { "@id": SITE_ID },
+        about: { "@id": ORG_ID },
+        mainEntity: { "@id": listId },
+      },
+      {
+        "@type": "ItemList",
+        "@id": listId,
+        numberOfItems: party.members.length,
+        itemListElement: party.members.map((m, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          url: absoluteUrl(memberPath(m)),
+          item: personNode(m),
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: party.partyName, item: absoluteUrl("/") },
+          { "@type": "ListItem", position: 2, name: "ทีมผู้สมัครทั้งหมด", item: url },
+        ],
+      },
+      { "@type": "Organization", "@id": ORG_ID, name: party.partyName, url: absoluteUrl("/") },
+      school(),
+    ],
+  };
+}
+
 export function memberJsonLd(m: Member) {
   return {
     "@context": "https://schema.org",
@@ -95,7 +136,7 @@ export function memberJsonLd(m: Member) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: party.partyName, item: absoluteUrl("/") },
-          { "@type": "ListItem", position: 2, name: "ทีมผู้สมัคร", item: absoluteUrl("/#team") },
+          { "@type": "ListItem", position: 2, name: "ทีมผู้สมัครทั้งหมด", item: absoluteUrl("/members") },
           { "@type": "ListItem", position: 3, name: m.nameThai || m.name, item: absoluteUrl(memberPath(m)) },
         ],
       },

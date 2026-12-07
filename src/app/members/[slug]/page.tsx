@@ -68,7 +68,7 @@ export default async function MemberPage({ params }: Props) {
         <nav className="crumbs" aria-label="เส้นทางของหน้า">
           <ol className="container">
             <li><Link href="/" lang="en">{party.partyName}</Link></li>
-            <li><a href="/#team">ทีมผู้สมัคร</a></li>
+            <li><Link href="/members">ทีมผู้สมัครทั้งหมด</Link></li>
             <li aria-current="page" lang={member.nameThai ? "th" : member.nameLang ?? "en"}>{member.nameThai || member.name}</li>
           </ol>
         </nav>
@@ -97,9 +97,9 @@ export default async function MemberPage({ params }: Props) {
                 </li>
               ))}
             </ul>
-            <a className="btn btn--primary others__back" href="/#team">
-              <Icon name="arrowLeft" /> ดูผู้สมัครทั้งหมด
-            </a>
+            <Link className="btn btn--primary others__back" href="/members">
+              <Icon name="arrowLeft" /> ทีมผู้สมัครทั้งหมด
+            </Link>
           </div>
         </section>
 

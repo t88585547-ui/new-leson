@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { party } from "@/data/party";
 
@@ -13,6 +14,8 @@ const LINKS = [
 
 /** Fixed header: glass background after scrolling, hides on scroll down, mobile sheet menu. */
 export function Header({ onHome = true }: { onHome?: boolean }) {
+  const pathname = usePathname();
+  const onMembers = pathname === "/members" || pathname.startsWith("/members/");
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -20,6 +23,15 @@ export function Header({ onHome = true }: { onHome?: boolean }) {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const href = (id: string) => (onHome ? `#${id}` : `/#${id}`);
+  const closeMenu = () => {
+    if (!open) return;
+    toggleRef.current?.focus();
+    setOpen(false);
+  };
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
   // Scroll state (only re-renders when a boolean flips)
   useEffect(() => {
@@ -143,6 +155,16 @@ export function Header({ onHome = true }: { onHome?: boolean }) {
                 </a>
               </li>
             ))}
+            <li>
+              <Link
+                className={`nav__link${onMembers ? " is-active" : ""}`}
+                href="/members"
+                aria-current={onMembers ? "page" : undefined}
+                onClick={closeMenu}
+              >
+                <span className="nav__num">04</span> สมาชิกทั้งหมด
+              </Link>
+            </li>
             <li>
               <a className={`nav__link nav__link--cta${active === "vote" ? " is-active" : ""}`} href={href("vote")} data-magnetic="0.25">
                 วันเลือกตั้ง
