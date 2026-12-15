@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { scrollToTarget } from "@/lib/motion";
 import { pad } from "@/lib/site";
 
 type Item = { anchor: string; name: string; label: string };
@@ -28,10 +29,7 @@ export function MemberHud({ items }: { items: Item[] }) {
 
   if (items.length < 2) return null;
 
-  const go = (anchor: string) => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.getElementById(anchor)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-  };
+  const go = (anchor: string) => scrollToTarget(`#${anchor}`);
 
   return (
     <aside

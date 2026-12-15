@@ -20,7 +20,7 @@ export function TeamReel() {
       <ol className="reel__track">
         {members.map((m, i) => (
           <li className="reel__item" key={m.slug}>
-            <a className="reel-card" href={`#${memberAnchor(i)}`} data-cursor="รู้จัก">
+            <a className="reel-card" href={`#${memberAnchor(i)}`}>
               <span className="reel-card__media">
                 <ReelPhoto src={m.image} name={m.name} />
               </span>

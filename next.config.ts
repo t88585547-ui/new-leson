@@ -17,15 +17,19 @@ const nextConfig: NextConfig = {
     qualities: [75, 85],
   },
   async redirects() {
-    return party.members.flatMap(({ legacySlug, slug }) =>
-      legacySlug
-        ? ["", "/opengraph-image"].map((suffix) => ({
-            source: `/members/${legacySlug}${suffix}`,
-            destination: `/members/${encodeURIComponent(slug)}${suffix}`,
+    return party.members.flatMap(({ legacySlug, slug }) => {
+      const legacyList = Array.isArray(legacySlug) ? legacySlug : legacySlug ? [legacySlug] : [];
+      const encodedDest = encodeURIComponent(slug);
+      return legacyList.flatMap((oldSlug) =>
+        [...new Set([oldSlug, encodeURIComponent(oldSlug)])].flatMap((srcSlug) =>
+          ["", "/opengraph-image"].map((suffix) => ({
+            source: `/members/${srcSlug}${suffix}`,
+            destination: `/members/${encodedDest}${suffix}`,
             permanent: true,
-          }))
-        : [],
-    );
+          })),
+        ),
+      );
+    });
   },
   async headers() {
     return [

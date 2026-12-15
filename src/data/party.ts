@@ -13,8 +13,8 @@
 export type Member = {
   /** Profile URL segment. Use dashes between words. */
   slug: string;
-  /** Previous profile URL segment for redirects. */
-  legacySlug?: string;
+  /** Previous profile URL segment(s) for redirects. */
+  legacySlug?: string | string[];
   number: string;
   name: string;
   nameLang?: "th" | "en";
@@ -228,10 +228,10 @@ export const party = {
       socials: { instagram: "", facebook: "" },
     },
     {
-      slug: "จิรดา-คล้ายพันธ์ุ",
-      legacySlug: "siwakorn-thongdee",
+      slug: "จิรดา-คล้ายพันธุ์",
+      legacySlug: ["siwakorn-thongdee", "จิรดา-คล้ายพันธ์ุ"],
       number: "05",
-      name: "นางสาว จิรดา คล้ายพันธ์ุ",
+      name: "นางสาว จิรดา คล้ายพันธุ์",
       nameLang: "th",
       nickname: "มาย",
       position: "Upper Secondary Academics",

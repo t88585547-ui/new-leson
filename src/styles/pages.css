@@ -27,7 +27,11 @@
 .crumbs li + li::before { content: "/"; margin-right: .4rem; color: var(--c-primary); }
 .crumbs a { font-weight: 600; color: var(--c-text); }
 .crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.crumbs + .member { padding-top: 2rem; min-height: calc(100svh - var(--header-h) - 2rem); }
+.crumbs + .member { --member-min-h: calc(100vh - var(--header-h) - 2rem); }
+@supports (height: 100svh) {
+  .crumbs + .member { --member-min-h: calc(100svh - var(--header-h) - 2rem); }
+}
+.crumbs + .member .member__pin { padding-top: 2rem; }
 
 .others { padding: clamp(5rem, 10vw, 8rem) 0; background: linear-gradient(180deg, #fff, var(--c-accent)); }
 .others__title { font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 700; letter-spacing: -.04em; line-height: 1; }

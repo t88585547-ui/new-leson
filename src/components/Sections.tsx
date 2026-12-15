@@ -96,7 +96,7 @@ export function Closing({ ctaBase = "" }: { ctaBase?: string }) {
               endedText={party.closing.countdownEnded}
             />
           )}
-          <a className="btn btn--primary btn--xl" href={cta} data-magnetic="0.3" data-confetti data-cursor="ดูนโยบาย">
+          <a className="btn btn--primary btn--xl" href={cta} data-magnetic="0.3" data-confetti>
             <span>{party.closing.ctaLabel}</span>
             <span className="btn__badge" aria-hidden="true">เบอร์ {party.ballotNumber}</span>
           </a>

@@ -27,6 +27,7 @@ export default function HomePage() {
     <>
       <Header />
       <main id="main">
+        <span id="top" />
         <Hero />
         <Intro />
         <Pledge />

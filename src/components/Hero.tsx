@@ -22,7 +22,7 @@ export function Hero() {
   const cue = party.hero.scrollLabel;
 
   return (
-    <section className="hero" id="top" aria-labelledby="hero-title">
+    <section className="hero" aria-labelledby="hero-title">
       <div className="hero__scene" aria-hidden="true">
         <div className="hero__sky" data-parallax="0" data-mouse="8">
           <Image src={party.heroImage} alt="" fill preload fetchPriority="high" sizes="100vw" quality={75} />
@@ -44,7 +44,7 @@ export function Hero() {
         <Image className="cloud cloud--c" src={cloudA} alt="" width={1200} height={480} sizes="90vw" data-parallax="0" data-mouse="40" />
         <Plane className="plane--1" parallax="0" mouse="30" />
         <Plane className="plane--2" parallax="0" mouse="22" />
-        <span className="hero__glare" />
+        <span className="hero__glare"><span className="hero__glare-core" /></span>
       </div>
       {/* white "page turn" after the fly-through, with a scroll-driven loading ring */}
       <div className="hero__flash" aria-hidden="true">

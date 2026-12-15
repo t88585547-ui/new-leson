@@ -70,8 +70,11 @@ html.is-loading { overflow: hidden; }
 .hero__glare {
   top: -28%; right: -16%;
   width: 78vw; max-width: 1150px; aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(circle, rgb(255 251 228 / .9) 0%, rgb(255 255 255 / .35) 30%, transparent 62%);
   mix-blend-mode: screen;
+}
+.hero__glare-core {
+  display: block; width: 100%; height: 100%; border-radius: inherit;
+  background: radial-gradient(circle, rgb(255 251 228 / .9) 0%, rgb(255 255 255 / .35) 30%, transparent 62%);
 }
 .hero__flash { position: absolute; inset: 0; z-index: 6; background: #fff; opacity: 0; pointer-events: none; display: grid; place-items: center; }
 .hero__loader { display: grid; justify-items: center; gap: 1.2rem; opacity: 0; }

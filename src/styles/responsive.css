@@ -56,11 +56,6 @@
   .team__head-grid,
   .policies__head { grid-template-columns: 1.4fr 1fr; gap: 3rem; }
 
-  .roster a { grid-template-columns: 3.5rem minmax(0, 1fr) minmax(0, 15rem) auto; gap: 1.5rem; padding: 1.5rem .5rem; }
-  .roster__pos { grid-column: 3; text-align: left; }
-  .roster__arrow { grid-row: 1; grid-column: 4; }
-  .roster a:hover { padding-left: 1.5rem; }
-
   .socials a { padding-right: 1.3rem; }
 }
 
@@ -91,8 +86,6 @@
   .intro__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(3rem, 7vw, 7rem); align-items: start; }
   .party-card { position: sticky; top: calc(var(--header-h) + 2rem); }
 
-  .roster-preview { display: block; }
-
   .member-hud__dot span {
     display: block; position: absolute; right: calc(100% + 14px); top: 50%; translate: 0 -50%;
     padding: .3rem .7rem; border-radius: 999px;
@@ -106,7 +99,7 @@
 /* ---------- ≥ 768px : member layouts (side by side) ---------- */
 @media (min-width: 768px) {
   /* ---- Member layouts ---- */
-  .member { padding: calc(var(--header-h) + 1.5rem) 0 3rem; }
+  .member__pin { padding: calc(var(--header-h) + 1.5rem) 0 3rem; }
   .member__inner {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: clamp(1.5rem, 3vw, 3rem);
@@ -251,7 +244,7 @@
 
 /* ---------- Print ---------- */
 @media print {
-  .site-header, .scroll-progress, .member-hud, .roster-preview, .scroll-cue, .hero__scene, .closing__scene, .marquee { display: none !important; }
+  .site-header, .scroll-progress, .member-hud, .scroll-cue, .hero__scene, .closing__scene, .marquee { display: none !important; }
   .member, .hero { min-height: auto; height: auto; page-break-inside: avoid; }
   .hero__content { position: static; padding: 2rem; }
   .js [data-reveal], .js .member [data-stagger], .js .member__frame { opacity: 1 !important; transform: none !important; clip-path: none !important; }

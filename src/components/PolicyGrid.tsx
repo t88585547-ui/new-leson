@@ -23,6 +23,7 @@ export function PolicyGrid({ policies }: { policies: Policy[] }) {
       card.style.removeProperty("opacity");
       card.style.removeProperty("transform");
       card.style.removeProperty("visibility");
+      card.style.removeProperty("transition");
     });
     cards.forEach((card, k) => {
       card.classList.remove("is-entering");

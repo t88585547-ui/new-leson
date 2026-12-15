@@ -49,7 +49,8 @@ export function MemberSection({
 
   return (
     <article className={`member member--${layout}`} id={id} aria-labelledby={`${id}-name`} data-member={index}>
-      <div className="member__bg" aria-hidden="true">
+      <div className="member__pin">
+        <div className="member__bg" aria-hidden="true">
         <span className="member__panel" />
         <span className="member__lines" />
         <span className="member__shape" data-parallax="-0.14" />
@@ -133,7 +134,8 @@ export function MemberSection({
           </div>
         </div>
       </div>
-      <span className="member__shade" aria-hidden="true" />
+        <span className="member__shade" aria-hidden="true" />
+      </div>
     </article>
   );
 }

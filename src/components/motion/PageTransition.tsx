@@ -48,9 +48,20 @@ export function PageTransition() {
     if (!covering.current) return;
     const el = ref.current!;
     const id = window.setTimeout(() => {
-      if (!location.hash) window.scrollTo(0, 0);
       window.__lenis?.start();
       ScrollTrigger.refresh();
+      if (location.hash) {
+        let hashId = location.hash.slice(1);
+        try { hashId = decodeURIComponent(hashId); } catch { /* keep raw */ }
+        const target = hashId ? document.getElementById(hashId) : null;
+        if (target) {
+          if (window.__lenis) window.__lenis.scrollTo(target, { immediate: true });
+          else target.scrollIntoView({ behavior: "auto" });
+        }
+      } else {
+        if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
+        else window.scrollTo(0, 0);
+      }
       gsap.timeline({ onComplete: () => { covering.current = false; gsap.set(el, { visibility: "hidden" }); } })
         .to(el.querySelector(".curtain__logo"), { scale: 0, rotate: 120, duration: 0.3, ease: "power3.in" })
         .to(Array.from(el.querySelectorAll(".curtain__layer")).reverse(),

@@ -37,16 +37,21 @@ export function Header({ onHome = true }: { onHome?: boolean }) {
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let lastY = window.scrollY;
+    let scrollingDown = false;
     let raf = 0;
     const update = () => {
       raf = 0;
       const y = window.scrollY;
       setScrolled(y > 30);
-      if (!reduce) {
-        if (y > lastY + 6 && y > 500) setHidden(true);
-        else if (y < lastY - 6 || y < 500) setHidden(false);
+      if (reduce) return;
+      // Accumulate small scroll steps so slow gestures can reveal the menu.
+      if (y <= 500 || Math.abs(y - lastY) > 6) {
+        scrollingDown = y > 500 && y > lastY;
+        setHidden(scrollingDown);
+        lastY = y;
+      } else {
+        lastY = scrollingDown ? Math.max(y, lastY) : Math.min(y, lastY);
       }
-      lastY = y;
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
     update();
@@ -57,11 +62,16 @@ export function Header({ onHome = true }: { onHome?: boolean }) {
   // Highlight the section in view
   useEffect(() => {
     if (!onHome) return;
+    const sections = ["about", "team", "policies", "vote"];
+    const visible = new Set<string>();
     const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      (entries) => {
+        entries.forEach((e) => (e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id)));
+        setActive(sections.find((id) => visible.has(id)) ?? null);
+      },
       { rootMargin: "-45% 0px -50% 0px" },
     );
-    ["about", "team", "policies", "vote"].forEach((id) => {
+    sections.forEach((id) => {
       const el = document.getElementById(id);
       if (el) io.observe(el);
     });

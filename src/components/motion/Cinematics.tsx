@@ -148,7 +148,7 @@ export function Cinematics() {
           .from(".cloud--b", { xPercent: 70, opacity: 0, duration: 2.6 }, 0.05)
           .from(".cloud--c", { yPercent: 70, opacity: 0, duration: 2.6 }, 0.1)
           .from(".hero__island img", { yPercent: 45, duration: 2.4 }, 0.1)
-          .from(".hero__glare", { opacity: 0, scale: 0.3, duration: 2.4 }, 0.2)
+          .from(".hero__glare-core", { opacity: 0, scale: 0.3, duration: 2.4 }, 0.2)
           .from(".plane", { opacity: 0, duration: 1.2, stagger: 0.2 }, 0.9)
           .from(".ballot-badge", { scale: 0, rotate: -300, duration: 1.8, ease: "elastic.out(1, 0.55)" }, 1);
       }, hero);
@@ -279,7 +279,8 @@ export function Cinematics() {
 
     /* ---------------- members ---------------- */
     const members = (desktop: boolean) => {
-      all(".member").forEach((m, i) => {
+      const list = all(".member");
+      list.forEach((m, i) => {
         const chars = m.querySelectorAll(".member__name .ch");
         if (chars.length) {
           gsap.from(chars, {
@@ -302,9 +303,10 @@ export function Cinematics() {
             scrollTrigger: { trigger: m, start: "top bottom", end: "bottom top", scrub: true },
           });
         }
-        // Stacked cards: the next member slides over this one
-        if (desktop && m.closest(".members")) {
-          gsap.timeline({ scrollTrigger: { trigger: m, start: "bottom bottom", end: "+=100%", pin: true, pinSpacing: false, scrub: true } })
+        // Stacked cards: the next member slides over this one (skip last so it scrolls out normally)
+        const pinTarget = m.querySelector(".member__pin");
+        if (desktop && m.closest(".members") && pinTarget && i < list.length - 1) {
+          gsap.timeline({ scrollTrigger: { trigger: m, pin: pinTarget, start: "bottom bottom", end: "+=100%", pinSpacing: false, scrub: true } })
             .to(m.querySelector(".member__inner"), { scale: 0.84, yPercent: -5, rotate: i % 2 ? 2.5 : -2.5, ease: "none" }, 0)
             .to(m.querySelector(".member__shade"), { opacity: 0.62, ease: "none" }, 0);
         }
@@ -405,11 +407,12 @@ export function Cinematics() {
         const node = Array.from(k.childNodes).reverse().find((n) => n.nodeType === 3 && n.textContent?.trim());
         if (!node) return;
         const final = node.textContent ?? "";
-        ScrollTrigger.create({
+        let tween: gsap.core.Tween | undefined;
+        const st = ScrollTrigger.create({
           trigger: k, start: "top 92%", once: true,
           onEnter: () => {
             const o = { p: 0 };
-            gsap.to(o, {
+            tween = gsap.to(o, {
               p: 1, duration: 1.2, ease: "power1.inOut", delay: 0.15,
               onUpdate: () => {
                 const n = Math.floor(o.p * final.length);
@@ -419,7 +422,7 @@ export function Cinematics() {
             });
           },
         });
-        cleanups.push(() => { node.textContent = final; });
+        cleanups.push(() => { st.kill(); tween?.kill(); node.textContent = final; });
       });
     };
 
@@ -443,10 +446,10 @@ export function Cinematics() {
       });
       scramble();
       const refresh = () => ScrollTrigger.refresh();
-      requestAnimationFrame(refresh);
+      const refreshRaf = requestAnimationFrame(refresh);
       document.fonts?.ready.then(refresh);
       window.addEventListener("load", refresh);
-      cleanups.push(() => window.removeEventListener("load", refresh));
+      cleanups.push(() => { cancelAnimationFrame(refreshRaf); window.removeEventListener("load", refresh); });
     };
     cleanups.push(whenLoaded(build));
 
